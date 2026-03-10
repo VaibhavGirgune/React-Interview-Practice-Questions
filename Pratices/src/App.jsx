@@ -1,13 +1,14 @@
 
 import './App.css'
-import Counter from './Couter'
+// import Counter from './Couter'
+import TodoList from './Todo_list'
 function App() {
   
-
   return (
     <>
       <div>
-        <Counter/>
+        {/* <Counter/> */}
+        <TodoList/>
       </div>
      
     </>
