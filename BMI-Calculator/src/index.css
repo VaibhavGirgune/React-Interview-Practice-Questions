@@ -1,115 +1,152 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-/* Reset */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* Full screen center */
 .app {
   height: 100vh;
+  width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff; /* Proper white app background */
 }
 
-/* Card container */
+/* Movable Shapes */
+.shape {
+  position: absolute;
+  opacity: 0.15; /* Subtile transparency for professional look */
+  z-index: 1;
+  animation: floatGeometric 20s infinite ease-in-out alternate;
+  filter: blur(2px); /* Slight softening for depth */
+}
+
+/* Circle */
+.circle { width: 300px; height: 300px; background: #4f46e5; border-radius: 50%; top: -5%; left: -5%; }
+/* Triangle */
+.triangle { width: 200px; height: 200px; background: #ec4899; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); bottom: 5%; right: 10%; }
+/* Hexagon */
+.hexagon { width: 150px; height: 150px; background: #a855f7; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); top: 40%; right: 5%; }
+
+@keyframes floatGeometric {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(50px, 50px) rotate(180deg); }
+}
+
+/* Container Refinement (Now perfectly same color with glass effect) */
 .container {
-  background: #fff;
-  padding: 30px;
-  border-radius: 16px;
-  width: 350px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  /* Glass Effect on Pure White */
+  background: rgba(255, 255, 255, 0.7); /* Same white color but transparent */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.05); /* Soft border for definition */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08); /* Professional depth */
+  
+  /* Alignment: Grid-based vertical flow */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1e293b;
   text-align: center;
 }
 
-/* Heading */
-.container h1 {
-  margin-bottom: 20px;
-  color: #4f46e5;
-}
-
-/* Form spacing */
-form div {
-  margin-bottom: 15px;
-  text-align: left;
-}
-
-/* Labels */
-label {
-  display: block;
+.subtitle {
   font-size: 14px;
-  margin-bottom: 5px;
-  color: #555;
+  color: #64748b;
+  text-align: center;
+  margin-top: -10px;
 }
 
-/* Inputs */
+/* Proper Form Alignment */
+.form-group {
+  text-align: left; /* Alignment changed to left for professional forms */
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Consistent gap between label and input */
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
 input {
   width: 100%;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #1e293b;
   outline: none;
-  transition: 0.3s;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 input:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 5px rgba(79, 70, 229, 0.3);
+  border-color: #6366f1;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
 }
 
-/* Buttons */
+/* Button Alignment */
+.button-row {
+  display: flex;
+  gap: 12px; /* Professional spacing between buttons */
+  margin-top: 10px;
+}
+
 .btn {
-  width: 48%;
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  background: #4f46e5;
-  color: #fff;
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
-  font-weight: bold;
-  transition: 0.3s;
+  transition: all 0.2s;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.btn:hover {
-  background: #4338ca;
+.btn-primary {
+  background: #0f172a; /* Slate Dark for professional feel */
+  color: #ffffff;
 }
 
-/* Outline button */
+.btn-primary:hover {
+  background: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.2);
+}
+
 .btn-outline {
-  background: transparent;
-  border: 2px solid #4f46e5;
-  color: #4f46e5;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
 }
 
 .btn-outline:hover {
-  background: #4f46e5;
-  color: #fff;
-}
-
-/* Button container */
-form div:nth-child(3) {
-  display: flex;
-  justify-content: space-between;
-}
-
-/* Result section */
-.center {
-  margin-top: 20px;
-  text-align: center;
-}
-
-.center h3 {
-  color: #333;
-}
-
-.center p {
-  font-size: 22px;
-  font-weight: bold;
-  color: #4f46e5;
+  background: #e2e8f0;
 }
