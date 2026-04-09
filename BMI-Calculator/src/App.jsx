@@ -90,9 +90,8 @@ function App() {
             {/* 3. Results section */}
             {bmi && (
               <div className="result-box">
-                <h3>Your BMI is:</h3>
-                <p className="result-value">{bmi}</p>
-                <p style={{ color: "#64748b", fontWeight: "600" }}>{message}</p>
+                <h3>Total BMI Count is: {bmi}</h3>
+                <p style={{ color: "#64748b", fontWeight: "600" }}> Overall Health Results: {message}</p>
               </div>
             )}
           </form>
